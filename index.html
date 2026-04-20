@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   FORRÓ BOTA MOENDO - O Autêntico Forró Pé de Serra
+  </title>
+  <meta content="Ouça e baixe os sucessos exclusivos do Forró Bota Moendo. O melhor do forró pé de serra direto para você." name="description"/>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+  <!--Arquivos json App-->
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#D4AF37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+  
+  <button id="btnInstalar" style="display: none;">Instalar App</button>
+ </head>
+ <body class="bg-[#0A0A0A] text-white overflow-x-hidden">
+  <!-- Preload song covers for JS access -->
+  <img alt="" hidden="" id="cover-1" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&amp;q=80"/>
+  <img alt="" hidden="" id="cover-2" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800&amp;q=80"/>
+  <img alt="" hidden="" id="cover-3" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&amp;q=80"/>
+  <img alt="" hidden="" id="cover-4" src="https://images.unsplash.com/photo-1458560871784-56d23406c091?w=800&amp;q=80"/>
+  <!-- Header -->
+  <header class="fixed top-0 w-full z-50 glass">
+   <div class="container mx-auto px-4 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+     <div class="flex items-center gap-3">
+<img alt="Forró Bota Moendo Logo" 
+     class="h-14 w-auto object-contain" 
+     src="logo.png">
+      <span class="font-bebas text-2xl lg:text-3xl text-gradient-gold tracking-wider hidden sm:block">
+       FORRÓ BOTA MOENDO
+      </span>
+     </div>
+     <nav class="hidden lg:flex items-center gap-8">
+      <a class="text-sm font-medium hover:text-[#D4AF37] transition-colors" href="#home">
+       Início
+      </a>
+      <a class="text-sm font-medium hover:text-[#D4AF37] transition-colors" href="#player">
+       Músicas
+      </a>
+      <a class="text-sm font-medium hover:text-[#D4AF37] transition-colors" href="#shows">
+       Shows
+      </a>
+      <a class="text-sm font-medium hover:text-[#D4AF37] transition-colors" href="#contato">
+       Contato
+      </a>
+     </nav>
+     <button class="lg:hidden text-[#D4AF37] text-2xl" id="mobileMenuBtn">
+      <i class="fas fa-bars">
+      </i>
+     </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="hidden lg:hidden glass border-t border-[#D4AF37]/20" id="mobileMenu">
+     <div class="container mx-auto px-4 py-4 flex flex-col gap-4">
+      <a class="text-sm font-medium hover:text-[#D4AF37] transition-colors py-2" href="#home">
+       Início
+      </a>
+      <a class="text-sm font-medium hover:text-[#D4AF37] transition-colors py-2" href="#player">
+       Músicas
+      </a>
+      <a class="text-sm font-medium hover:text-[#D4AF37] transition-colors py-2" href="#shows">
+       Shows
+      </a>
+      <a class="text-sm font-medium hover:text-[#D4AF37] transition-colors py-2" href="#contato">
+       Contato
+      </a>
+     </div>
+    </div>
+   </div>
+  </header>
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center pt-20" id="home">
+   <div class="hero-bg absolute inset-0 opacity-0" id="heroBg">
+   </div>
+   <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#0A0A0A]">
+   </div>
+   <div class="container mx-auto px-4 lg:px-8 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+     <div class="space-y-6 animate-fade-in">
+      <div class="inline-block">
+       <span class="gradient-red text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider">
+        Novo Lançamento
+       </span>
+      </div>
+      <h1 class="font-bebas text-6xl lg:text-8xl leading-none">
+       <span class="text-gradient-gold">
+        O AUTÊNTICO
+       </span>
+       <br/>
+       <span class="text-white">
+        FORRÓ PÉ DE SERRA
+       </span>
+      </h1>
+      <p class="text-gray-300 text-lg max-w-xl">
+       Sinta a energia do verdadeiro forró com músicas exclusivas. Baixe agora e leve nossa sanfona pra onde você for.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-4">
+       <a class="gradient-gold text-black font-bold px-8 py-4 rounded-full btn-hover flex items-center gap-2" href="#player">
+        <i class="fas fa-play">
+        </i>
+        Ouvir Agora
+       </a>
+       <a class="glass border border-[#D4AF37]/50 text-white font-bold px-8 py-4 rounded-full btn-hover hover:border-[#D4AF37]" href="#shows">
+        Próximos Shows
+       </a>
+      </div>
+      <div class="hidden lg:flex justify-center">
+       <div class="relative">
+        <div class="absolute inset-0 gradient-red blur-3xl opacity-30 rounded-full">
+        </div>
+        <div class="shows-list">
+    <div class="show-card" data-show="caruaru" data-link="https://maps.google.com/?q=Caruaru+PE">
+        <div class="show-date">
+            <span class="day">15</span>
+            <span class="month">DEZ</span>
+        </div>
+        <div class="show-info">
+            <h3>São João de Caruaru</h3>
+            <p><i class="icon-pin"></i> Caruaru - PE</p>
+            <p><i class="icon-clock"></i> 22:00h</p>
+        </div>
+    </div>
+
+    <div class="show-card" data-show="recife" data-link="https://instagram.com">
+        <div class="show-date">
+            <span class="day">22</span>
+            <span class="month">DEZ</span>
+        </div>
+        <div class="show-info">
+            <h3>Forró da Ilha</h3>
+            <p><i class="icon-pin"></i> Recife - PE</p>
+            <p><i class="icon-clock"></i> 20:00h</p>
+        </div>
+    </div>
+
+    <div class="show-card" data-show="jp" data-link="https://wa.me/55">
+        <div class="show-date">
+            <span class="day">31</span>
+            <span class="month">DEZ</span>
+        </div>
+        <div class="show-info">
+            <h3>Réveillon Nordestino</h3>
+            <p><i class="icon-pin"></i> João Pessoa - PB</p>
+            <p><i class="icon-clock"></i> 23:30h</p>
+        </div>
+    </div>
+</div>
+        
+        <img alt="Forró Bota Moendo Logo" 
+     class="h-14 w-auto object-contain" 
+     src="logo.png">
+       </div>
+      </div>
+     </div>
+     <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <i class="fas fa-chevron-down text-[#D4AF37] text-2xl">
+      </i>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- Main Content with Sidebar -->
+  <section class="py-20 lg:py-32" id="player">
+   <div class="container mx-auto px-4 lg:px-8">
+    <div class="text-center mb-16">
+     <span class="text-[#D4AF37] font-semibold uppercase tracking-widest text-sm">
+      Playlist Exclusiva
+     </span>
+     <h2 class="font-bebas text-5xl lg:text-7xl mt-4">
+      NOSSAS
+      <span class="text-gradient-gold">
+       MÚSICAS
+      </span>
+     </h2>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-8">
+     <!-- Player Column -->
+     <div class="lg:col-span-2 space-y-8">
+      <!-- Now Playing Card -->
+      <div class="glass rounded-3xl p-6 lg:p-8">
+       <div class="flex flex-col md:flex-row gap-6 items-center">
+        <div class="relative w-full md:w-48 h-48 flex-shrink-0">
+         <img alt="Capa" class="w-full h-full object-cover rounded-2xl glow-gold" id="currentCover" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&amp;q=80"/>
+         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-2xl">
+         </div>
+        </div>
+        <div class="flex-1 w-full">
+         <div class="mb-4">
+          <p class="text-[#D4AF37] text-xs font-semibold uppercase tracking-wider mb-1">
+           Tocando Agora
+          </p>
+          <h3 class="text-2xl lg:text-3xl font-bold mb-1" id="currentTitle">
+           Xote da Saudade
+          </h3>
+          <p class="text-gray-400" id="currentArtist">
+           Forró Bota Moendo
+          </p>
+         </div>
+         <!-- Progress Bar -->
+         <div class="mb-4">
+          <div class="progress-bar rounded-full overflow-hidden" id="progressBar">
+           <div class="progress" id="progress" style="width: 0%">
+           </div>
+          </div>
+          <div class="flex justify-between text-xs text-gray-400 mt-2">
+           <span id="currentTime">
+            0:00
+           </span>
+           <span id="duration">
+            0:00
+           </span>
+          </div>
+         </div>
+         <!-- Controls -->
+         <div class="flex items-center justify-center gap-6">
+          <button class="text-gray-400 hover:text-[#D4AF37] text-xl transition-colors" id="prevBtn">
+           <i class="fas fa-backward-step">
+           </i>
+          </button>
+          <button class="gradient-gold text-black w-14 h-14 rounded-full flex items-center justify-center text-xl btn-hover" id="playBtn">
+           <i class="fas fa-play ml-1">
+           </i>
+          </button>
+          <button class="text-gray-400 hover:text-[#D4AF37] text-xl transition-colors" id="nextBtn">
+           <i class="fas fa-forward-step">
+           </i>
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Playlist -->
+      <div class="glass rounded-3xl p-6 lg:p-8">
+       <h3 class="font-bebas text-3xl mb-6">
+        PLAYLIST
+       </h3>
+       <div class="space-y-3" id="playlist">
+        <!-- Tracks will be inserted by JS -->
+       </div>
+      </div>
+      <!-- Ad Window Below Fold -->
+      <div class="ad-window rounded-2xl flex items-center justify-center">
+       <div class="text-center p-8">
+        <i class="fas fa-ad text-[#D4AF37]/50 text-4xl mb-3">
+        </i>
+        <p class="text-gray-500 text-sm">
+         Espaço Publicitário
+        </p>
+        <p class="text-gray-600 text-xs mt-1">
+         300x250
+        </p>
+       </div>
+      </div>
+     </div>
+     <!-- Sidebar -->
+     <div class="space-y-8">
+      <!-- Ad Window Sidebar -->
+      <div class="ad-window rounded-2xl flex items-center justify-center sticky top-24">
+       <div class="text-center p-8">
+        <i class="fas fa-ad text-[#D4AF37]/50 text-4xl mb-3">
+        </i>
+        <p class="text-gray-500 text-sm">
+         Espaço Publicitário
+        </p>
+        <p class="text-gray-600 text-xs mt-1">
+         300x600
+        </p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- Shows Section -->
+  <!-- TEM QUE TÁ ASSIM -->
+<section id="shows" class="py-20 lg:py-32">
+  <div class="container mx-auto px-4">
+    <h2>PRÓXIMOS SHOWS</h2>
+    <!-- cards dos shows -->
+  </div>
+</section>
+  <div class="shows-list">
+    <div class="show-card" data-show="caruaru" data-link="https://maps.google.com/?q=Caruaru+PE">
+        <div class="show-date">
+            <span class="day">15</span>
+            <span class="month">DEZ</span>
+        </div>
+        <div class="show-info">
+            <h3>São João de Caruaru</h3>
+            <p><i class="icon-pin"></i> Caruaru - PE</p>
+            <p><i class="icon-clock"></i> 22:00h</p>
+        </div>
+    </div>
+
+    <div class="show-card" data-show="recife" data-link="https://instagram.com">
+        <div class="show-date">
+            <span class="day">22</span>
+            <span class="month">DEZ</span>
+        </div>
+        <div class="show-info">
+            <h3>Forró da Ilha</h3>
+            <p><i class="icon-pin"></i> Recife - PE</p>
+            <p><i class="icon-clock"></i> 20:00h</p>
+        </div>
+    </div>
+
+    <div class="show-card" data-show="jp" data-link="https://wa.me/55">
+        <div class="show-date">
+            <span class="day">31</span>
+            <span class="month">DEZ</span>
+        </div>
+        <div class="show-info">
+            <h3>Réveillon Nordestino</h3>
+            <p><i class="icon-pin"></i> João Pessoa - PB</p>
+            <p><i class="icon-clock"></i> 23:30h</p>
+        </div>
+    </div>
+</div>
+  <!-- Contact Section -->
+  <section class="py-20 lg:py-32" id="contato">
+   <div class="container mx-auto px-4 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-16">
+      <span class="text-[#D4AF37] font-semibold uppercase tracking-widest text-sm">
+       Fale Conosco
+      </span>
+      <h2 class="font-bebas text-5xl lg:text-7xl mt-4">
+       VAMOS
+       <span class="text-gradient-gold">
+        FORROZAR
+       </span>
+      </h2>
+     </div>
+     <div class="glass rounded-3xl p-8 lg:p-12">
+      <div class="grid md:grid-cols-2 gap-12">
+       <div>
+  <h3 class="font-bebas text-3xl mb-6">
+   CONTATO &amp; CONTRATAÇÃO
+  </h3>
+  <div class="space-y-6">
+   <div class="flex items-start gap-4">
+    <div class="gradient-gold w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+     <i class="fas fa-envelope text-black"></i>
+    </div>
+    <div class="min-w-0 flex-1"> <!-- min-w-0 é o segredo -->
+     <p class="text-gray-400 text-sm">E-mail</p>
+     <p class="font-semibold break-all">contato@forrobotamoendo.com.br</p>
+    </div>
+   </div> <!-- FECHA AQUI -->
+
+   <div class="flex items-start gap-4">
+    <div class="gradient-gold w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+     <i class="fab fa-whatsapp text-black"></i>
+    </div>
+    <div class="min-w-0 flex-1">
+     <p class="text-gray-400 text-sm">WhatsApp</p>
+     <p class="font-semibold">(81) 99999-9999</p>
+    </div>
+   </div> <!-- FECHA AQUI -->
+
+   <div class="flex items-start gap-4">
+    <div class="gradient-gold w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+     <i class="fab fa-instagram text-black"></i>
+    </div>
+    <div class="min-w-0 flex-1">
+     <p class="text-gray-400 text-sm">Instagram</p>
+     <p class="font-semibold">@forrobotamoendo</p>
+    </div>
+   </div> <!-- FECHA AQUI -->
+  </div>
+</div>
+        <div>
+         <h3 class="font-bebas text-3xl mb-6">
+          ENVIE UMA MENSAGEM
+         </h3>
+         <form class="space-y-4" id="contactForm">
+          <input class="w-full bg-black/50 border border-[#D4AF37]/20 rounded-xl px-4 py-3 focus:border-[#D4AF37] focus:outline-none transition-colors" placeholder="Seu nome" required="" type="text"/>
+          <input class="w-full bg-black/50 border border-[#D4AF37]/20 rounded-xl px-4 py-3 focus:border-[#D4AF37] focus:outline-none transition-colors" placeholder="Seu e-mail" required="" type="email"/>
+          <textarea class="w-full bg-black/50 border border-[#D4AF37]/20 rounded-xl px-4 py-3 focus:border-[#D4AF37] focus:outline-none transition-colors resize-none" placeholder="Sua mensagem" required="" rows="4"></textarea>
+          <button class="gradient-red text-white font-bold w-full py-4 rounded-xl btn-hover" type="submit">
+           Enviar Mensagem
+          </button>
+         </form>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- Footer -->
+  <footer class="bg-[#1A1A1A] border-t border-[#D4AF37]/20 py-12">
+   <div class="container mx-auto px-4 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+     <div class="md:col-span-2">
+      <div class="flex items-center gap-3 mb-4">
+
+       <span class="font-bebas text-2xl text-gradient-gold">
+        FORRÓ BOTA MOENDO
+       </span>
+      </div>
+      <p class="text-gray-400 text-sm max-w-md">
+       Levando o verdadeiro forró pé de serra pra todos os cantos do Brasil. Tradição, qualidade e muito xote!
+      </p>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4 text-[#D4AF37]">
+       Links Rápidos
+      </h4>
+      <ul class="space-y-2 text-sm text-gray-400">
+       <li>
+        <a class="hover:text-[#D4AF37] transition-colors" href="#home">
+         Início
+        </a>
+       </li>
+       <li>
+        <a class="hover:text-[#D4AF37] transition-colors" href="#player">
+         Músicas
+        </a>
+       </li>
+       <li>
+        <a class="hover:text-[#D4AF37] transition-colors" href="#shows">
+         Shows
+        </a>
+       </li>
+       <li>
+        <a class="hover:text-[#D4AF37] transition-colors" href="#contato">
+         Contato
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4 text-[#D4AF37]">
+       Legal
+      </h4>
+      <ul class="space-y-2 text-sm text-gray-400">
+       <li>
+        <button class="hover:text-[#D4AF37] transition-colors" onclick="openModal('privacy')">
+         Política de Privacidade
+        </button>
+       </li>
+       <li>
+        <button class="hover:text-[#D4AF37] transition-colors" onclick="openModal('terms')">
+         Termos de Uso
+        </button>
+       </li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t border-[#D4AF37]/10 pt-8 text-center text-gray-500 text-sm">
+     <p>
+      © 2024 Forró Bota Moendo. Todos os direitos reservados.
+     </p>
+    </div>
+   </div>
+  </footer>
+  <!-- Pix Payment Modal -->
+  <div class="hidden fixed inset-0 z-[100] modal-backdrop flex items-center justify-center p-4" id="pixModal">
+   <div class="glass rounded-3xl p-8 max-w-md w-full relative">
+    <button class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl" onclick="closeModal('pixModal')">
+     <i class="fas fa-times">
+     </i>
+    </button>
+    <div class="text-center">
+     <div class="gradient-gold w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+      <i class="fas fa-download text-black text-2xl">
+      </i>
+     </div>
+     <h3 class="font-bebas text-3xl mb-2">
+      BAIXAR MÚSICA
+     </h3>
+     <p class="text-[#D4AF37] font-semibold mb-4" id="pixSongTitle">
+     </p>
+     <p class="text-gray-300 text-sm mb-6">
+      Pague R$ 1,00 via Pix para baixar esta música exclusiva em alta qualidade.
+     </p>
+     <!-- Fake QR Code -->
+     <div class="bg-white p-4 rounded-2xl mb-6">
+      <svg class="w-48 h-48 mx-auto" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+       <rect fill="white" height="100" width="100">
+       </rect>
+       <path d="M10 10h20v20H10zM70 10h20v20H70zM10 70h20v20H10zM40 10h10v10H40zM60 10h10v10H60zM10 40h10v10H10zM30 40h20v10H30zM60 40h10v10H60zM80 40h10v10H80zM40 50h10v10H40zM60 50h20v10H60zM90 50h10v10H90zM10 60h10v10H10zM30 60h10v10H30zM50 60h10v10H50zM70 60h10v10H70zM90 60h10v10H90zM40 70h10v10H40zM60 70h10v10H60zM80 70h10v10H80zM40 90h10v10H40zM60 90h20v10H60z" fill="black">
+       </path>
+      </svg>
+     </div>
+     <p class="text-xs text-gray-400 mb-4">
+      Ou use a chave Pix:
+     </p>
+     <div class="bg-black/50 rounded-xl p-3 flex items-center justify-between gap-2 mb-6">
+      <span class="text-sm font-mono text-[#D4AF37] truncate" id="pixKey">
+       pix@forrobotamoendo.com.br
+      </span>
+      <button class="gradient-gold text-black px-4 py-2 rounded-lg text-xs font-bold flex-shrink-0" onclick="copyPix()">
+       <i class="fas fa-copy">
+       </i>
+       Copiar
+      </button>
+     </div>
+     <button class="gradient-red text-white font-bold w-full py-4 rounded-xl btn-hover" onclick="confirmDownload()">
+      Já paguei - Baixar Agora
+     </button>
+     <p class="text-xs text-gray-500 mt-4">
+      Após o pagamento, o download inicia automaticamente
+     </p>
+    </div>
+   </div>
+  </div>
+  <!-- Privacy Policy Modal -->
+  <div class="hidden fixed inset-0 z-[100] modal-backdrop flex items-center justify-center p-4 overflow-y-auto" id="privacyModal">
+   <div class="glass rounded-3xl p-8 max-w-3xl w-full my-8 relative">
+    <button class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl" onclick="closeModal('privacyModal')">
+     <i class="fas fa-times">
+     </i>
+    </button>
+    <h3 class="font-bebas text-4xl mb-6 text-gradient-gold">
+     POLÍTICA DE PRIVACIDADE
+    </h3>
+    <div class="text-gray-300 text-sm space-y-4 max-h-[60vh] overflow-y-auto pr-4">
+     <p>
+      <strong>
+       Última atualização: 04 de Setembro de 2025
+      </strong>
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      1. Coleta de Informações
+     </h4>
+     <p>
+      Coletamos informações que você nos fornece diretamente, como nome e e-mail ao entrar em contato conosco ou realizar compras de músicas via Pix.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      2. Uso de Cookies e Publicidade
+     </h4>
+     <p>
+      Utilizamos cookies e tecnologias similares para melhorar sua experiência. Este site exibe anúncios, incluindo do Google AdSense. Terceiros, incluindo o Google, usam cookies para exibir anúncios com base em visitas anteriores do usuário a este ou a outros sites. Os usuários podem optar por não usar a publicidade personalizada visitando as Configurações de Anúncios do Google.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      3. Dados de Pagamento
+     </h4>
+     <p>
+      Os pagamentos via Pix são processados de forma segura. Não armazenamos dados bancários ou chaves Pix em nossos servidores. As transações são verificadas através de meios seguros.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      4. Compartilhamento de Dados
+     </h4>
+     <p>
+      Não vendemos, trocamos ou transferimos suas informações pessoais para terceiros sem seu consentimento, exceto quando exigido por lei ou para processamento de pagamentos.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      5. Segurança
+     </h4>
+     <p>
+      Implementamos medidas de segurança para proteger suas informações pessoais. No entanto, nenhum método de transmissão pela Internet é 100% seguro.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      6. Seus Direitos
+     </h4>
+     <p>
+      Você tem direito de acessar, corrigir ou solicitar a exclusão de seus dados pessoais. Entre em contato através do e-mail: contato@forrobotamoendo.com.br
+     </p>
+    </div>
+   </div>
+  </div>
+  <!-- Terms Modal -->
+  <div class="hidden fixed inset-0 z-[100] modal-backdrop flex items-center justify-center p-4 overflow-y-auto" id="termsModal">
+   <div class="glass rounded-3xl p-8 max-w-3xl w-full my-8 relative">
+    <button class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl" onclick="closeModal('termsModal')">
+     <i class="fas fa-times">
+     </i>
+    </button>
+    <h3 class="font-bebas text-4xl mb-6 text-gradient-gold">
+     TERMOS DE USO
+    </h3>
+    <div class="text-gray-300 text-sm space-y-4 max-h-[60vh] overflow-y-auto pr-4">
+     <p>
+      <strong>
+       Última atualização: 04 de Setembro de 2025
+      </strong>
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      1. Aceitação dos Termos
+     </h4>
+     <p>
+      Ao acessar e usar o site Forró Bota Moendo, você concorda com estes termos de uso.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      2. Conteúdo e Direitos Autorais
+     </h4>
+     <p>
+      Todas as músicas disponíveis neste site são de propriedade exclusiva do Forró Bota Moendo e estão protegidas por leis de direitos autorais. O download mediante pagamento de R$ 1,00 concede ao usuário uma licença não-exclusiva e não-transferível para uso pessoal.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      3. Proibições
+     </h4>
+     <p>
+      É expressamente proibido: (a) redistribuir, vender ou compartilhar comercialmente as músicas baixadas; (b) utilizar as músicas para fins comerciais sem autorização; (c) modificar ou adulterar as obras; (d) remover avisos de direitos autorais.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      4. Compra de Músicas
+     </h4>
+     <p>
+      O valor de R$ 1,00 por música refere-se a uma licença de uso pessoal. O pagamento não transfere a propriedade dos direitos autorais. Não há reembolso após o download ser realizado.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      5. Limitação de Responsabilidade
+     </h4>
+     <p>
+      O Forró Bota Moendo não se responsabiliza por danos diretos ou indiretos decorrentes do uso inadequado do site ou das músicas baixadas.
+     </p>
+     <h4 class="text-white font-bold mt-6">
+      6. Modificações
+     </h4>
+     <p>
+      Reservamo-nos o direito de modificar estes termos a qualquer momento. As alterações entram em vigor imediatamente após a publicação no site.
+     </p>
+    </div>
+   </div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js');
+  });
+}
+</script>
+ </body>
+</html>
